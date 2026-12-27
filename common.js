@@ -28,7 +28,10 @@ const FILTER_HTML=`<input id="q" class="inp" style="flex:1;min-width:170px" plac
 // ---- Transaksi per periode ----
 function initPeriode(el){
  el.innerHTML=`<div class="pre" id="pPre"><button class="btn btn-ghost btn-sm" data-p="hari">Hari ini</button><button class="btn btn-ghost btn-sm" data-p="minggu">Minggu ini</button><button class="btn btn-ghost btn-sm" data-p="lalu">Minggu lalu</button><button class="btn btn-ghost btn-sm" data-p="bulan">Bulan ini</button>
- </div><div class="dts"><input type="date" id="pA" class="inp" aria-label="Dari tanggal"><span class="mut">s/d</span><input type="date" id="pB" class="inp" aria-label="Sampai tanggal"></div><p id="pSum" class="mut" style="margin:0 0 10px"></p><div id="pList"></div>`;
+ </div><div class="dts"><input type="date" id="pA" class="inp" aria-label="Dari tanggal"><span class="mut">s/d</span><input type="date" id="pB" class="inp" aria-label="Sampai tanggal"></div><p id="pSum" class="mut" style="margin:0 0 10px"></p><button type="button" id="pTog" class="btn btn-ghost btn-sm" style="width:100%;margin-bottom:10px" aria-controls="pList" hidden></button><div id="pList"></div>`;
+ let rows=[],buka=false;
+ const gambar=()=>{const t=$("#pTog");t.hidden=rows.length<=3;t.textContent=buka?"Perkecil \u25B2":"Perluas: lihat semua "+rows.length+" transaksi \u25BC";t.setAttribute("aria-expanded",buka);
+  $("#pList").innerHTML=(buka?rows:rows.slice(0,3)).map(r=>trxRow(r,true)).join("")||'<p class="empty">Tidak ada transaksi pada periode ini.</p>'};
  const set=p=>{const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate()),mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));let a=d,b=d;
   if(p==="minggu"){a=mon;b=new Date(mon);b.setDate(mon.getDate()+6)}
   if(p==="lalu"){a=new Date(mon);a.setDate(mon.getDate()-7);b=new Date(mon);b.setDate(mon.getDate()-1)}
@@ -36,10 +39,11 @@ function initPeriode(el){
   $("#pA").value=iso(a);$("#pB").value=iso(b);muat()};
  async function muat(){const a=$("#pA").value,b=$("#pB").value;if(!a||!b)return;
   const{data,error}=await cq("per:"+a+":"+b,sb.from("transaksi").select("*,santri(nama)").gte("tanggal",a).lte("tanggal",b).order("tanggal",{ascending:false}).order("created_at",{ascending:false}).limit(500));
-  if(error){$("#pSum").textContent="";$("#pList").innerHTML='<p class="empty">'+(errJaringan(error)?"Tidak ada koneksi dan data periode ini belum tersimpan di perangkat.":esc(error.message))+'</p>';return}
+  if(error){$("#pSum").textContent="";$("#pTog").hidden=true;$("#pList").innerHTML='<p class="empty">'+(errJaringan(error)?"Tidak ada koneksi dan data periode ini belum tersimpan di perangkat.":esc(error.message))+'</p>';return}
   const m=data.filter(r=>r.jenis==="masuk").reduce((t,r)=>t+Number(r.jumlah),0),k=data.filter(r=>r.jenis==="keluar").reduce((t,r)=>t+Number(r.jumlah),0);
   $("#pSum").innerHTML=`${data.length} transaksi &middot; setoran <b class="in">${rp(m)}</b> &middot; penarikan <b class="out">${rp(k)}</b>`;
-  $("#pList").innerHTML=data.map(r=>trxRow(r,true)).join("")||'<p class="empty">Tidak ada transaksi pada periode ini.</p>'}
+  rows=data;gambar()}
+ $("#pTog").onclick=()=>{buka=!buka;gambar()};
  el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>set(b.dataset.p));$("#pA").onchange=muat;$("#pB").onchange=muat;set("minggu");return muat}
 
 // "5k", "10rb", "1,5jt", "25.000", "Rp 25000" -> angka rupiah (NaN jika tidak valid)
