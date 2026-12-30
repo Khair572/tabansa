@@ -16,7 +16,7 @@ a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 .chip{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:0 6px 18px rgba(19,27,52,.07)}
 .chip span{font-size:12px;color:var(--mut)}.chip b{display:block;font:700 22px "Bricolage Grotesque",system-ui,sans-serif;margin-top:2px}
 .chip.in b{color:var(--ok)}.chip.out b{color:var(--bad)}
-main.wrap{padding-top:20px;padding-bottom:50px;display:grid;gap:18px}
+main.wrap{padding-top:20px;padding-bottom:50px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .card{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .card h2{font-size:18px;margin-bottom:12px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}.bar h2{margin:0 auto 0 0}
