@@ -101,10 +101,12 @@ td{padding:10px;border-top:1px solid var(--line);vertical-align:middle}tbody tr:
 .tabs button:focus-visible,.gw:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
 .gi{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12.5px;color:var(--mut);min-height:40px;align-content:flex-start;margin-bottom:6px}
 .gi strong{color:var(--ink);width:100%}.gi b{color:var(--ink)}.gi b.in{color:var(--ok)}.gi b.out{color:var(--bad)}
-.gw{touch-action:pan-y;border-radius:8px;min-width:0}.gw svg{display:block}.gw text{fill:var(--mut);font-size:11px}
+.gw{touch-action:pan-x pan-y;overflow-x:auto;overflow-y:hidden;border-radius:8px;min-width:0}.gw svg{display:block}.gw text{fill:var(--mut);font-size:11px}
 .gw .gl{stroke:var(--line)}.gw .gs{fill:var(--soft);opacity:.7}
 .gw .naik{fill:var(--ok);stroke:var(--ok)}.gw .turun{fill:var(--bad);stroke:var(--bad)}.gw .datar{fill:var(--mut);stroke:var(--mut)}
 .gw rect.naik,.gw rect.turun,.gw rect.datar{stroke:none}
 .gw .area{fill:var(--pri);opacity:.14}.gw .garis{fill:none;stroke:var(--pri);stroke-width:2.5;stroke-linejoin:round}.gw .titik{fill:var(--gold);stroke:var(--sf);stroke-width:2}
+.gw .gy rect{fill:var(--sf)}
+.gt{padding:6px 10px;font-size:13px}
 .gk{font-size:12px;margin:8px 0 0}
-@media(max-width:600px){.tabs{display:flex;flex:1 1 100%}.tabs button{flex:1;padding:7px 4px}}
+@media(max-width:600px){.gt{flex:1 1 100%}.tabs{display:flex;flex:1 1 100%}.tabs button{flex:1;padding:7px 4px}}
