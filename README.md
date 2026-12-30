@@ -14,6 +14,9 @@ Pencatatan setoran dan penarikan tabungan santri. Semua orang bisa MELIHAT; hany
 2. Authentication → Users → Add user (email + password admin). Matikan "Allow new users to sign up".
 3. Upload semua isi folder ke GitHub → Settings → Pages → Deploy from branch (main, root).
 
+## Grafik tabungan
+Di halaman publik dan admin: **Candle** (saldo buka, tertinggi, terendah, tutup), **Arus** (setoran vs penarikan), dan **Saldo**. Rentang harian (30 hari), mingguan (16 minggu), atau bulanan (12 bulan). Geser atau ketuk grafik untuk melihat angkanya. Kodenya ada di `grafik.js`.
+
 ## Input nominal cepat
 Di form transaksi, ketik `5k`, `10rb`, `1,5jt`, atau `25000`, atau tap tombol +5k, +10k, +20k, +50k, +100k, +200k, +500k, +1jt (nilainya dijumlahkan). Tombol "Kosongkan" mengulang dari nol.
 

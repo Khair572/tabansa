@@ -93,3 +93,18 @@ td{padding:10px;border-top:1px solid var(--line);vertical-align:middle}tbody tr:
  #flt{grid-template-columns:1fr 1fr}#flt select.inp:last-child{grid-column:1/-1}#flt select.inp{padding:9px 8px;font-size:13.5px}
  #la{flex:1 1 100%}
 }
+
+/* ---- Grafik tabungan ---- */
+.tabs{display:inline-flex;gap:2px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:11px}
+.tabs button{border:0;background:none;color:var(--mut);font:600 12.5px "Instrument Sans",system-ui,sans-serif;padding:5px 11px;border-radius:8px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--pri);color:#fff}[data-theme=dark] .tabs button[aria-pressed=true]{color:#0B1030}
+.tabs button:focus-visible,.gw:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.gi{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12.5px;color:var(--mut);min-height:40px;align-content:flex-start;margin-bottom:6px}
+.gi strong{color:var(--ink);width:100%}.gi b{color:var(--ink)}.gi b.in{color:var(--ok)}.gi b.out{color:var(--bad)}
+.gw{touch-action:pan-y;border-radius:8px;min-width:0}.gw svg{display:block}.gw text{fill:var(--mut);font-size:11px}
+.gw .gl{stroke:var(--line)}.gw .gs{fill:var(--soft);opacity:.7}
+.gw .naik{fill:var(--ok);stroke:var(--ok)}.gw .turun{fill:var(--bad);stroke:var(--bad)}.gw .datar{fill:var(--mut);stroke:var(--mut)}
+.gw rect.naik,.gw rect.turun,.gw rect.datar{stroke:none}
+.gw .area{fill:var(--pri);opacity:.14}.gw .garis{fill:none;stroke:var(--pri);stroke-width:2.5;stroke-linejoin:round}.gw .titik{fill:var(--gold);stroke:var(--sf);stroke-width:2}
+.gk{font-size:12px;margin:8px 0 0}
+@media(max-width:600px){.tabs{display:flex;flex:1 1 100%}.tabs button{flex:1;padding:7px 4px}}

@@ -8,6 +8,7 @@
 <section class="hero"><div class="wrap"><p>Total tabungan seluruh santri</p><h1 id="hSaldo" class="num">Rp 0</h1></div></section>
 <main class="wrap">
 <div class="chips" id="chips"></div>
+<section class="card" id="grafik"></section>
 <section class="card"><h2>Transaksi per periode</h2><div id="periode"></div></section>
 <section class="card"><div class="bar"><h2>Data tabungan santri</h2><button id="dl" class="btn btn-ghost btn-sm">Unduh CSV</button></div>
 <div class="bar" id="flt"></div>
@@ -16,10 +17,10 @@
 <p id="empty" class="empty" hidden></p><div style="text-align:center;margin-top:12px"><button id="more" class="btn btn-ghost" hidden>Tampilkan lebih banyak</button></div></section>
 </main>
 <div class="modal" id="modal" hidden><div class="sheet"><button class="ib x" id="mx" aria-label="Tutup">&times;</button><h3 id="mN"></h3><p class="mut" id="mI" style="margin:0"></p><div class="sum" id="mS"></div><div id="mL"></div></div></div>
-<script src="config.js"></script><script src="common.js"></script>
+<script src="config.js"></script><script src="common.js"></script><script src="grafik.js"></script>
 <script>
 let S=[],shown=40,muatPeriode;
-initNet();$("#lem").textContent=NAMA_LEMBAGA;$("#flt").innerHTML=FILTER_HTML;muatPeriode=initPeriode($("#periode"));
+initNet();$("#lem").textContent=NAMA_LEMBAGA;$("#flt").innerHTML=FILTER_HTML;{const p=initPeriode($("#periode")),g=initGrafik($("#grafik"));muatPeriode=()=>{p();g()}}
 const chip=(l,v,c)=>`<div class="chip ${c||""}"><span>${l}</span><b>${v}</b></div>`;
 async function load(){const{data,error}=await cq("saldo",sb.from("saldo_santri").select("*"));
  if(error){$("#empty").hidden=false;$("#empty").textContent=errJaringan(error)?"Belum ada data tersimpan. Sambungkan internet sekali untuk memuat data.":"Data belum bisa dimuat: "+error.message;return}
